@@ -1,0 +1,77 @@
+<div class="row justify-content-center">
+
+    <div class="col-lg-6">
+
+        <div class="form-card">
+
+            <div class="text-center mb-5">
+
+                <h1 class="page-title">
+
+                    👤 Регистрация
+
+                </h1>
+
+                <p class="subtitle">
+
+                    Создайте аккаунт и начните вести свой дневник
+
+                </p>
+
+            </div>
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                {% for field in form %}
+
+                    <div class="mb-4">
+
+                        <label class="form-label fw-semibold">
+
+                            {{ field.label }}
+
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.errors %}
+
+                            <div class="text-danger mt-2">
+
+                                {{ field.errors }}
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+                <div class="d-flex justify-content-between">
+
+                    <a href="{% url 'login' %}" class="btn btn-outline-secondary">
+
+                        Уже есть аккаунт
+
+                    </a>
+
+                    <button type="submit" class="btn btn-main">
+
+                        ✅ Зарегистрироваться
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

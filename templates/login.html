@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-5 col-md-7">
+
+        <div class="form-card">
+
+            <div class="text-center mb-5">
+
+                <h1 class="page-title">
+
+                    🔐 Вход
+
+                </h1>
+
+                <p class="subtitle">
+
+                    Добро пожаловать! Войдите в свой аккаунт.
+
+                </p>
+
+            </div>
+
+            {% if form.errors %}
+
+                <div class="alert alert-danger">
+
+                    Неверное имя пользователя или пароль.
+
+                </div>
+
+            {% endif %}
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                <div class="mb-4">
+
+                    <label class="form-label fw-semibold">
+
+                        Имя пользователя
+
+                    </label>
+
+                    <input
+                        type="text"
+                        name="username"
+                        class="form-control"
+                        placeholder="Введите имя пользователя"
+                        required
+                    >
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label class="form-label fw-semibold">
+
+                        Пароль
+
+                    </label>
+
+                    <input
+                        type="password"
+                        name="password"
+                        class="form-control"
+                        placeholder="Введите пароль"
+                        required
+                    >
+
+                </div>
+
+                <div class="d-grid">
+
+                    <button type="submit" class="btn btn-main">
+
+                        Войти
+
+                    </button>
+
+                </div>
+
+                <input type="hidden" name="next" value="{{ next }}">
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
